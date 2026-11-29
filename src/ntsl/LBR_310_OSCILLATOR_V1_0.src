@@ -1,0 +1,38 @@
+{ Código: LBR_310_OSCILLATOR_V1_0
+  Plataforma: Profit One
+  Linguagem: NTSL
+  Método: THREE TEN
+
+  SMA(3) - SMA(10)
+  Sinal = SMA(16) do oscilador
+
+  STATUS: PROTOTIPO NAO COMPILADO / NAO HOMOLOGADO
+}
+
+var
+  Linha310  : Float;
+  LinhaSinal : Float;
+
+begin
+
+  // Linha rapida: SMA 3 menos SMA 10
+  Linha310 := Media(3, Close) - Media(10, Close);
+
+  // Linha lenta: SMA 16 aplicada ao oscilador
+  LinhaSinal := Media(16, Linha310);
+
+  // Plotagem das duas linhas
+  Plot(Linha310);
+  Plot2(LinhaSinal);
+
+  // Personalizacao visual
+  SetPlotColor(1, RGB(0, 160, 255));
+  SetPlotColor(2, RGB(255, 165, 0));
+
+  SetPlotWidth(1, 2);
+  SetPlotWidth(2, 2);
+
+  // Linha de equilibrio
+  HorizontalLine(0, RGB(130, 130, 130));
+
+end;
