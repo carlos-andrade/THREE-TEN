@@ -2,7 +2,7 @@
 
 ## Estado
 
-**PENDENTE.** O indicador ainda não foi compilado no Profit One. Nenhum teste de plataforma foi aprovado.
+**VALIDAÇÃO PARCIAL.** Em 01/12/2026, o usuário informou que o indicador plotou no Profit One e forneceu captura do painel com as duas linhas e a referência zero. Isso comprova a aplicação visual e indica compilação bem-sucedida. A matemática ainda não foi confrontada com cálculo independente; portanto, a V1.0 continua sendo protótipo não homologado.
 
 ## 1. Preparação
 
@@ -55,17 +55,22 @@ Utilizar os mesmos dados, ordem temporal e convenção de inicialização da pla
 
 | ID | Teste | Critério de aprovação | Estado |
 |---|---|---|---|
-| T01 | Compilação NTSL | Sem erros | Pendente |
-| T02 | Media sobre variável calculada | Compila e calcula como série | Pendente |
+| T01 | Compilação NTSL | Sem erros | Evidência indireta: indicador aplicado e plotado, conforme confirmação do usuário em 01/12/2026 |
+| T02 | Media sobre variável calculada | Compila e calcula como série | Parcial: linha de sinal plotada; cálculo independente pendente |
 | T03 | Linha principal | SMA(3) menos SMA(10) | Pendente |
 | T04 | Linha de sinal | SMA(16) do oscilador | Pendente |
-| T05 | Referência zero | Visível no painel | Pendente |
+| T05 | Referência zero | Visível no painel | Aprovado visualmente pela captura de 01/12/2026 |
 | T06 | Inicialização | Sem valores prematuros ou distorcidos | Pendente |
 | T07 | Atualização de candle | Séries atualizam corretamente | Pendente |
 | T08 | Comparação independente | Valores coincidentes dentro da tolerância | Pendente |
-| T09 | Persistência visual | Indicador mantém plotagem no gráfico | Pendente |
+| T09 | Persistência visual | Indicador mantém plotagem no gráfico | Parcial: plotagem observada em uma captura; persistência ainda não testada |
 
 ## 6. Evidências a guardar
+
+### Evidência registrada em 01/12/2026
+
+O usuário confirmou que o indicador plotou no Profit One. A captura apresentada mostra a linha principal azul, a linha de sinal laranja e a linha horizontal zero. Esta evidência valida a exibição das séries, mas não demonstra, por si só, a exatidão numérica dos cálculos.
+
 
 - Captura do editor com código e resultado da compilação.
 - Mensagem de erro integral, quando aplicável.
@@ -81,4 +86,4 @@ Utilizar os mesmos dados, ordem temporal e convenção de inicialização da pla
 - Falha visual: investigar plotagem e configuração, sem alterar o cálculo.
 - Aprovação: todos os testes obrigatórios concluídos e evidências registradas.
 
-A compilação local no Profit One depende da execução pelo usuário. A documentação e o repositório não substituem essa evidência.
+A compilação foi indicada pelo usuário ao confirmar a plotagem no Profit One. A captura comprova o resultado visual observado, mas não substitui a comparação numérica independente nem a validação de atualização e inicialização.
