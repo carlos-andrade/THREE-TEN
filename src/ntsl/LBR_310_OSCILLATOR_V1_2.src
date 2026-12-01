@@ -1,0 +1,79 @@
+{ Codigo: LBR_310_OSCILLATOR_V1_2
+  Projeto: THREE TEN - Linda Raschke
+  Plataforma: Profit One
+  Linguagem: NTSL
+  Mercado: WINFUT / WDOFUT
+  Inicio da sessao: 09:00 (horario da bolsa)
+  Grafico-alvo: 60K negocios
+  Oscilador = SMA(3, Close) - SMA(10, Close)
+  Sinal = SMA(16) do oscilador
+  STATUS: CANDIDATA PARA TESTE. NAO COMPILADA / NAO HOMOLOGADA.
+}
+input
+  HoraAbertura(900);
+var
+  Linha310         : Float;
+  LinhaSinal       : Float;
+  Soma3            : Float;
+  Soma10           : Float;
+  SomaSinal        : Float;
+  ContagemSessao   : Integer;
+  IndiceBusca      : Integer;
+  IndiceSoma       : Integer;
+  InicioEncontrado : Boolean;
+begin
+  ContagemSessao := 0;
+  IndiceBusca := 0;
+  InicioEncontrado := False;
+
+  // Time() e a hora de abertura do candle, no formato HHMM.
+  while (IndiceBusca < 5000) and (InicioEncontrado = False) do
+  begin
+    ContagemSessao := ContagemSessao + 1;
+    if (Time[IndiceBusca] >= HoraAbertura) and
+       ((Time[IndiceBusca + 1] < HoraAbertura) or
+        (Date[IndiceBusca] <> Date[IndiceBusca + 1])) then
+      InicioEncontrado := True
+    else
+      IndiceBusca := IndiceBusca + 1;
+  end;
+
+  if InicioEncontrado = False then
+    ContagemSessao := 0;
+
+  Linha310 := 0;
+  LinhaSinal := 0;
+  Soma3 := 0;
+  Soma10 := 0;
+  SomaSinal := 0;
+
+  // SMA3 - SMA10 limitada aos candles da sessao atual.
+  if ContagemSessao >= 10 then
+  begin
+    for IndiceSoma := 0 to 2 do
+      Soma3 := Soma3 + Close[IndiceSoma];
+    for IndiceSoma := 0 to 9 do
+      Soma10 := Soma10 + Close[IndiceSoma];
+    Linha310 := (Soma3 / 3) - (Soma10 / 10);
+    Plot(Linha310);
+  end
+  else
+    NoPlot(1);
+
+  // Dezesseis osciladores validos existem a partir do candle 25.
+  if ContagemSessao >= 25 then
+  begin
+    for IndiceSoma := 0 to 15 do
+      SomaSinal := SomaSinal + Linha310[IndiceSoma];
+    LinhaSinal := SomaSinal / 16;
+    Plot2(LinhaSinal);
+  end
+  else
+    NoPlot(2);
+
+  SetPlotColor(1, RGB(0, 160, 255));
+  SetPlotColor(2, RGB(255, 165, 0));
+  SetPlotWidth(1, 2);
+  SetPlotWidth(2, 2);
+  HorizontalLine(0, RGB(130, 130, 130));
+end;
