@@ -1,0 +1,48 @@
+{ Codigo: LBR_310_OSCILLATOR_V1_1
+  Plataforma: Profit One
+  Linguagem: NTSL
+  Metodo: THREE TEN - reinicio por data do pregao
+
+  Linha principal = SMA(3, Close) - SMA(10, Close)
+  Sinal = SMA(16, Linha310)
+
+  REGRA:
+  - Nao plotar a linha principal antes de 10 candles da data atual.
+  - Nao plotar a linha de sinal antes de 25 candles da data atual.
+  - Date() representa a data do candle no grafico.
+
+  STATUS: PROTOTIPO NAO COMPILADO / NAO HOMOLOGADO
+}
+
+var
+  Linha310   : Float;
+  LinhaSinal : Float;
+
+begin
+
+  // Calculos base; a exibicao e condicionada ao historico do pregao atual.
+  Linha310 := Media(3, Close) - Media(10, Close);
+  LinhaSinal := Media(16, Linha310);
+
+  // Linha principal: exige 10 candles consecutivos da mesma data.
+  if Date = Date[9] then
+    Plot(Linha310)
+  else
+    NoPlot(1);
+
+  // Linha de sinal: exige 25 candles da mesma data:
+  // 10 para validar cada oscilador e 16 valores do oscilador.
+  if Date = Date[24] then
+    Plot2(LinhaSinal)
+  else
+    NoPlot(2);
+
+  SetPlotColor(1, RGB(0, 160, 255));
+  SetPlotColor(2, RGB(255, 165, 0));
+
+  SetPlotWidth(1, 2);
+  SetPlotWidth(2, 2);
+
+  HorizontalLine(0, RGB(130, 130, 130));
+
+end;
