@@ -26,12 +26,12 @@ begin
   IndiceBusca := 0;
   InicioEncontrado := False;
 
-  // Time() e a hora de abertura do candle, no formato HHMM.
+  // TimeExchange() fornece o horario do candle no fuso da bolsa (HHMM).
   while (IndiceBusca < 5000) and (InicioEncontrado = False) do
   begin
     ContagemSessao := ContagemSessao + 1;
-    if (Time[IndiceBusca] >= HoraAbertura) and
-       ((Time[IndiceBusca + 1] < HoraAbertura) or
+    if (TimeExchange[IndiceBusca] >= HoraAbertura) and
+       ((TimeExchange[IndiceBusca + 1] < HoraAbertura) or
         (Date[IndiceBusca] <> Date[IndiceBusca + 1])) then
       InicioEncontrado := True
     else
