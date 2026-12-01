@@ -1,52 +1,57 @@
 # THREE TEN — Linda Raschke
 
-Projeto de estudo, especificação e desenvolvimento do oscilador **3-10** associado a Linda Bradford Raschke, com implementação em NTSL para Profit One.
+Projeto de estudo e desenvolvimento do oscilador 3-10 associado a Linda Bradford Raschke, com implementação em NTSL para Profit One.
 
-> **Estado atual:** V1.0 é um protótipo. Ainda não foi compilado nem homologado no Profit One.
-
-## Objetivo
-
-Construir uma implementação fiel do cálculo 3-10-16, validar sua matemática e seu comportamento no Profit One e manter o código-fonte e a documentação versionados.
+> Estado: V1.0 é o protótipo de cálculo contínuo, preservado como baseline. V1.1 é um protótipo com reinício por data do pregão, ainda não compilado nem homologado.
 
 ## Especificação matemática
 
-Seja (C_t) o preço de fechamento do candle (t):
+- Oscilador principal: O(t) = SMA3(Close) - SMA10(Close).
+- Linha de sinal: S(t) = SMA16(O).
 
-- **Oscilador principal:** (O_t = SMA_3(C)_t - SMA_{10}(C)_t)
-- **Linha de sinal:** (S_t = SMA_{16}(O)_t)
+As médias são aritméticas simples. A linha de sinal é calculada sobre 16 valores do oscilador, não sobre o fechamento.
 
-As médias utilizadas são aritméticas simples (SMA), aplicadas ao fechamento. A linha de sinal é a média simples de 16 valores da série do oscilador, não do preço de fechamento.
+## Regra de sessão — V1.1
+
+A V1.1 reinicia o aquecimento a cada mudança da data do candle (Date), sem utilizar candles da data anterior:
+
+- Linha principal só é exibida após 10 candles da mesma data.
+- Linha de sinal só é exibida após 25 candles da mesma data.
+- Antes de completar as janelas, os plots correspondentes são ocultados com NoPlot.
+
+A regra usa a data atribuída ao candle pelo Profit. Deve ser conferida no ativo e no template de sessão utilizados, especialmente se houver sessão estendida/overnight.
 
 ## Contexto de gráfico
 
-O usuário utiliza gráficos de 60K negócios. Nesse contexto, os períodos 3, 10 e 16 representam candles do gráfico de 60K negócios, e não minutos ou outra unidade temporal fixa.
+O usuário utiliza gráficos de 60K negócios. Nesse contexto, os períodos 3, 10 e 16 representam candles do gráfico de 60K negócios, não minutos.
 
 ## Estrutura
 
-- `docs/SPECIFICATION.md`: especificação funcional e matemática.
-- `docs/VALIDATION.md`: procedimento e matriz de validação.
-- `CHANGELOG.md`: histórico de versões.
-- `src/ntsl/LBR_310_OSCILLATOR_V1_0.src`: protótipo NTSL V1.0.
+- docs/SPECIFICATION.md: especificação funcional e matemática.
+- docs/VALIDATION.md: procedimento e matriz de validação.
+- CHANGELOG.md: histórico de versões.
+- src/ntsl/LBR_310_OSCILLATOR_V1_0.src: protótipo original contínuo, preservado.
+- src/ntsl/LBR_310_OSCILLATOR_V1_1.src: protótipo com reinício por data do pregão.
 
 ## Estado de validação
 
-| Etapa | Estado |
+| Etapa | Situação |
 |---|---|
-| Especificação matemática | Definida |
-| Fonte NTSL V1.0 | Registrada como protótipo |
-| Compilação no Profit One | Pendente |
-| Validação numérica independente | Pendente |
-| Validação visual no gráfico | Pendente |
+| V1.0 — plotagem no Profit One | Observada pelo usuário |
+| V1.0 — matemática independente | Pendente |
+| V1.1 — fonte registrada | Concluído |
+| V1.1 — compilação no Profit One | Pendente |
+| V1.1 — reinício entre pregões | Pendente |
 | Homologação | Pendente |
 
 ## Regras de desenvolvimento
 
-1. Preservar a V1.0 como referência histórica.
-2. Não alterar a matemática do 3-10 original sem criar uma versão distinta e documentar a alteração.
-3. Não incluir filtros, sinais operacionais, automação de ordens ou indicadores adicionais no núcleo original.
-4. Não declarar compilação ou homologação sem evidência obtida no Profit One.
+1. Preservar versões anteriores como referência histórica.
+2. Não alterar a matemática 3-10-16 sem criar versão distinta e documentar a alteração.
+3. Não incluir filtros, sinais operacionais ou automação de ordens no núcleo original.
+4. Não declarar compilação ou homologação sem evidência do Profit One.
 5. Toda correção deve ter justificativa, versão e teste correspondente.
 
 ## Próximo marco
 
-Compilar a V1.0 no Profit One e registrar integralmente o resultado, inclusive mensagens de erro. A primeira questão técnica a observar é a aceitação de `Media(16, Linha310)`, isto é, uma variável calculada usada como série de entrada da média.
+Compilar a V1.1 no Profit One e verificar se os plots ficam ocultos no início do pregão, se a linha principal surge após a 10ª barra e se a linha de sinal surge após a 25ª barra.
