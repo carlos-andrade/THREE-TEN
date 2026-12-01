@@ -15,7 +15,7 @@
 ## V1.2 — Candidata com reinício às 09:00
 - Mercado de referência: WINFUT / WDOFUT.
 - Parâmetro: HoraAbertura(900).
-- Usa Time() como hora de abertura do candle e Date() para distinguir fronteiras de data.
+- Usa TimeExchange() como hora do candle no fuso da bolsa e Date() para distinguir fronteiras de data.
 - Conta retrospectivamente os candles desde a abertura identificada.
 - Calcula SMA(3) e SMA(10) com somas limitadas aos candles da sessão.
 - Sinal é SMA(16) dos valores válidos do oscilador.
