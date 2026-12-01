@@ -87,3 +87,31 @@ O usuário confirmou que o indicador plotou no Profit One. A captura apresentada
 - Aprovação: todos os testes obrigatórios concluídos e evidências registradas.
 
 A compilação foi indicada pelo usuário ao confirmar a plotagem no Profit One. A captura comprova o resultado visual observado, mas não substitui a comparação numérica independente nem a validação de atualização e inicialização.
+
+
+## 8. Validação do reinício por pregão — V1.1
+
+### Regra esperada
+
+A V1.1 utiliza a data do candle como chave do pregão. O aquecimento é isolado por data:
+
+- Barras 1 a 9: linha principal não deve ser exibida.
+- Barra 10: primeira linha principal válida (SMA3 e SMA10 com dados da data atual).
+- Barras 10 a 24: linha principal válida; linha de sinal ainda não deve ser exibida.
+- Barra 25: primeira linha de sinal válida (16 valores do oscilador, cada um baseado em janelas válidas do pregão atual).
+
+### Testes específicos
+
+| ID | Teste | Critério | Estado |
+|---|---|---|---|
+| S01 | Início de nova data | Nenhuma linha herda dados da data anterior | Pendente |
+| S02 | Aquecimento da linha principal | Surge na 10ª barra da data | Pendente |
+| S03 | Aquecimento da linha de sinal | Surge na 25ª barra da data | Pendente |
+| S04 | Pregão seguinte | Reinicia novamente o aquecimento | Pendente |
+| S05 | Sessão do ativo | Date do Profit corresponde à fronteira do pregão desejado | Pendente |
+
+### Observação técnica
+
+O manual NTSL 4.4 descreve Date() como a data do candle analisado, acesso histórico por indexação e NoPlot() para remover um plot. A V1.1 utiliza essas capacidades. A compilação e o comportamento real precisam ser confirmados no Profit One.
+
+A V1.1 foi criada como protótipo separado. A V1.0 não deve ser substituída.
