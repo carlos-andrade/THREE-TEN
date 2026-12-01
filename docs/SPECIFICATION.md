@@ -14,7 +14,7 @@ Todas as médias são simples/aritméticas. A linha de sinal usa 16 valores vál
 
 ## 3. Regra de sessão — V1.2
 - Parâmetro: HoraAbertura(900).
-- Time() retorna a hora de abertura do candle no formato HHMM.
+- TimeExchange() retorna a hora do candle no fuso da bolsa no formato HHMM.
 - A abertura é identificada quando a hora do candle é igual ou posterior à referência e a barra anterior está antes da referência ou pertence a outra data.
 - A contagem de candles é reconstruída retrospectivamente em cada candle avaliado.
 - As somas de fechamento são limitadas aos candles da sessão atual; não se utiliza Media() contínua nas janelas principais.
@@ -37,8 +37,8 @@ Os períodos 3, 10 e 16 representam candles de 60K negócios, não minutos. A co
 ## 6. Limitações e validação
 - Busca retrospectiva limitada a 5.000 candles.
 - A regra considera 09:00 como referência fixa; ajustes de sessão devem ser refletidos no parâmetro.
-- A identificação depende de Time[] e Date[] coerentes no histórico.
-- Manual NTSL 4.4: Time() retorna a hora de abertura do candle; séries aceitam indexação histórica; FOR e WHILE são estruturas suportadas.
+- A identificação depende de TimeExchange[] e Date[] coerentes no histórico.
+- Manual NTSL 4.4: TimeExchange() retorna a hora do candle no fuso da bolsa; séries aceitam indexação histórica; FOR e WHILE são estruturas suportadas.
 - O carimbo temporal da primeira barra às 09:00 precisa ser confirmado no Profit One em gráfico atemporal de 60K.
 - Fonte não compilada nem homologada nesta etapa.
 
