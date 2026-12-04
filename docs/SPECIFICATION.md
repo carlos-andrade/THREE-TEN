@@ -7,40 +7,54 @@
 - Mercado de referência: WINFUT / WDOFUT
 - Abertura configurada: 09:00, horário da bolsa (BRT)
 
-## 2. Fórmulas
+## 2. Fórmulas do núcleo
 O(t) = SMA3(Close) - SMA10(Close)
+
 Signal(t) = SMA16(O)
+
 Todas as médias são simples/aritméticas. A linha de sinal usa 16 valores válidos do oscilador.
 
-## 3. Regra de sessão — V1.2
+## 3. Histograma — V1.3
+H(t) = O(t) - Signal(t)
+
+- Plot 3 representa a diferença entre a linha principal e a linha de sinal.
+- Histograma positivo ou igual a zero: verde.
+- Histograma negativo: vermelho.
+- O histograma começa a ser exibido quando a linha de sinal estiver válida, a partir do 25º candle da sessão.
+- O histograma é uma visualização derivada; não altera as fórmulas originais 3-10-16.
+- Não é, nesta etapa, um sinal automático de compra ou venda.
+
+## 4. Regra de sessão
 - Parâmetro: HoraAbertura(900).
 - TimeExchange() retorna a hora do candle no fuso da bolsa no formato HHMM.
 - A abertura é identificada quando a hora do candle é igual ou posterior à referência e a barra anterior está antes da referência ou pertence a outra data.
 - A contagem de candles é reconstruída retrospectivamente em cada candle avaliado.
-- As somas de fechamento são limitadas aos candles da sessão atual; não se utiliza Media() contínua nas janelas principais.
+- As somas de fechamento são limitadas aos candles da sessão atual.
 
 ### Aquecimento
 - Candles 1 a 9: linha principal oculta.
 - Candle 10: primeira linha principal válida.
-- Candles 10 a 24: linha principal válida; sinal oculto.
-- Candle 25: primeiro sinal válido, média simples dos 16 osciladores válidos.
+- Candles 10 a 24: linha principal válida; sinal e histograma ocultos.
+- Candle 25: primeiro sinal e histograma válidos.
 
-## 4. Gráfico de 60K negócios
+## 5. Gráfico de 60K negócios
 Os períodos 3, 10 e 16 representam candles de 60K negócios, não minutos. A contagem também é feita em candles.
 
-## 5. Componentes e exclusões
+## 6. Componentes e exclusões
 - Linha principal: SMA(3) menos SMA(10).
 - Linha de sinal: SMA(16) da linha principal.
+- Histograma V1.3: oscilador menos sinal.
 - Linha zero: referência visual.
 - Não incluir filtros, sinais operacionais ou envio de ordens no núcleo.
 
-## 6. Limitações e validação
+## 7. Limitações e validação
 - Busca retrospectiva limitada a 5.000 candles.
 - A regra considera 09:00 como referência fixa; ajustes de sessão devem ser refletidos no parâmetro.
 - A identificação depende de TimeExchange[] e Date[] coerentes no histórico.
-- Manual NTSL 4.4: TimeExchange() retorna a hora do candle no fuso da bolsa; séries aceitam indexação histórica; FOR e WHILE são estruturas suportadas.
 - O carimbo temporal da primeira barra às 09:00 precisa ser confirmado no Profit One em gráfico atemporal de 60K.
-- Fonte não compilada nem homologada nesta etapa.
+- V1.2 foi compilada e teve verificação inicial aprovada pelo usuário.
+- V1.3 é protótipo criado; ainda depende de compilação e teste visual no Profit One.
+- A homologação matemática independente permanece pendente.
 
-## 7. Critério de fidelidade
-Comparar as duas séries com cálculo independente, usando os mesmos fechamentos, janelas e convenção de inicialização.
+## 8. Critério de fidelidade
+Comparar as séries com cálculo independente, usando os mesmos fechamentos, janelas e convenção de inicialização. A inclusão do histograma não pode alterar os valores das duas linhas originais.
