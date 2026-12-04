@@ -31,8 +31,12 @@ H(t) = O(t) - Signal(t)
 - A contagem de candles é reconstruída retrospectivamente em cada candle avaliado.
 - As somas de fechamento são limitadas aos candles da sessão atual.
 - A cada nova data de pregão, a contagem reinicia no primeiro candle com horário de abertura igual ou posterior a 09:00.
+- Todos os cálculos e todos os plots devem iniciar na sessão atual; nenhum plot deve ser exibido antes da abertura.
+- A linha zero também é um plot condicionado à sessão, não uma linha horizontal global.
 - É proibido utilizar fechamentos, valores do oscilador ou valores da linha de sinal do pregão anterior nas séries do dia atual.
 - A linha principal, a linha de sinal e o histograma são reconstruídos exclusivamente com candles da sessão atual.
+- A linha zero (Plot 4) só é exibida a partir do primeiro candle da sessão atual.
+- A leitura de Date[] e TimeExchange[] de barras anteriores serve exclusivamente para localizar a fronteira temporal da sessão; preços e valores derivados anteriores nunca entram nos cálculos atuais.
 
 ### Aquecimento
 - Candles 1 a 9: linha principal oculta.
