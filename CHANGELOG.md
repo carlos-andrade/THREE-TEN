@@ -12,7 +12,7 @@
 - Limitação: Media() continuava a calcular sobre a série contínua e podia incorporar candles anteriores.
 - Estado: preservada como histórico; não homologada.
 
-## V1.2 — Candidata com reinício às 09:00
+## V1.2 — Reinício às 09:00
 - Mercado de referência: WINFUT / WDOFUT.
 - Parâmetro: HoraAbertura(900).
 - Usa TimeExchange() como hora do candle no fuso da bolsa e Date() para distinguir fronteiras de data.
@@ -20,7 +20,8 @@
 - Calcula SMA(3) e SMA(10) com somas limitadas aos candles da sessão.
 - Sinal é SMA(16) dos valores válidos do oscilador.
 - Primeira linha principal prevista no 10º candle; sinal no 25º.
-- Estado: fonte registrada; aguarda compilação e validação no Profit One.
+- **04/12/2026: usuário confirmou compilação bem-sucedida no Profit One e verificação inicial satisfatória.**
+- Estado: compilada; homologação matemática independente e evidências individualizadas por ativo ainda pendentes.
 
 ## Próxima etapa
-Compilar a V1.2, confirmar o carimbo temporal do primeiro candle às 09:00 e executar a matriz V12-S01 a V12-S09. Preservar V1.0 e V1.1.
+Comparação numérica independente, validação do reinício em pregões subsequentes e documentação dos ensaios em WINFUT e WDOFUT. Preservar V1.0 e V1.1.
