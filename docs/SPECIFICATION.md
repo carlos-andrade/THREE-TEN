@@ -30,6 +30,9 @@ H(t) = O(t) - Signal(t)
 - A abertura é identificada quando a hora do candle é igual ou posterior à referência e a barra anterior está antes da referência ou pertence a outra data.
 - A contagem de candles é reconstruída retrospectivamente em cada candle avaliado.
 - As somas de fechamento são limitadas aos candles da sessão atual.
+- A cada nova data de pregão, a contagem reinicia no primeiro candle com horário de abertura igual ou posterior a 09:00.
+- É proibido utilizar fechamentos, valores do oscilador ou valores da linha de sinal do pregão anterior nas séries do dia atual.
+- A linha principal, a linha de sinal e o histograma são reconstruídos exclusivamente com candles da sessão atual.
 
 ### Aquecimento
 - Candles 1 a 9: linha principal oculta.
