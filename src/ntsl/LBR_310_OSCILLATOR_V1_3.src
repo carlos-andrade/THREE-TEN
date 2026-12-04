@@ -1,0 +1,120 @@
+{ Codigo: LBR_310_OSCILLATOR_V1_3
+  Projeto: THREE TEN - Linda Raschke
+  Plataforma: Profit One
+  Linguagem: NTSL
+  Mercado: WINFUT / WDOFUT
+  Inicio da sessao: 09:00 (horario da bolsa)
+  Grafico-alvo: 60K negocios
+
+  NUCLEO PRESERVADO:
+  Oscilador = SMA(3, Close) - SMA(10, Close)
+  Sinal = SMA(16) do oscilador
+
+  NOVO:
+  Histograma = Oscilador - Sinal
+  Plot 3 configurado como histograma.
+  Verde: histograma positivo.
+  Vermelho: histograma negativo.
+
+  STATUS: PROTOTIPO PARA TESTE NO PROFIT ONE.
+  NAO COMPILADO / NAO HOMOLOGADO PELO USUARIO.
+}
+
+input
+  HoraAbertura(900);
+
+var
+  Linha310         : Float;
+  LinhaSinal       : Float;
+  Histograma       : Float;
+  Soma3            : Float;
+  Soma10           : Float;
+  SomaSinal        : Float;
+  ContagemSessao   : Integer;
+  IndiceBusca      : Integer;
+  IndiceSoma       : Integer;
+  InicioEncontrado : Boolean;
+
+begin
+
+  ContagemSessao := 0;
+  IndiceBusca := 0;
+  InicioEncontrado := False;
+
+  // Localiza retrospectivamente o primeiro candle da sessao atual.
+  while (IndiceBusca < 5000) and (InicioEncontrado = False) do
+  begin
+    ContagemSessao := ContagemSessao + 1;
+
+    if (TimeExchange[IndiceBusca] >= HoraAbertura) and
+       ((TimeExchange[IndiceBusca + 1] < HoraAbertura) or
+        (Date[IndiceBusca] <> Date[IndiceBusca + 1])) then
+      InicioEncontrado := True
+    else
+      IndiceBusca := IndiceBusca + 1;
+  end;
+
+  if InicioEncontrado = False then
+    ContagemSessao := 0;
+
+  Linha310 := 0;
+  LinhaSinal := 0;
+  Histograma := 0;
+  Soma3 := 0;
+  Soma10 := 0;
+  SomaSinal := 0;
+
+  // Linha principal: SMA3 - SMA10, restrita a sessao atual.
+  if ContagemSessao >= 10 then
+  begin
+    for IndiceSoma := 0 to 2 do
+      Soma3 := Soma3 + Close[IndiceSoma];
+
+    for IndiceSoma := 0 to 9 do
+      Soma10 := Soma10 + Close[IndiceSoma];
+
+    Linha310 := (Soma3 / 3) - (Soma10 / 10);
+    Plot(Linha310);
+  end
+  else
+    NoPlot(1);
+
+  // Linha de sinal: SMA16 dos 16 osciladores validos.
+  if ContagemSessao >= 25 then
+  begin
+    for IndiceSoma := 0 to 15 do
+      SomaSinal := SomaSinal + Linha310[IndiceSoma];
+
+    LinhaSinal := SomaSinal / 16;
+    Plot2(LinhaSinal);
+
+    // Histograma: distancia entre o oscilador e sua linha de sinal.
+    Histograma := Linha310 - LinhaSinal;
+    Plot3(Histograma);
+
+    if Histograma >= 0 then
+      SetPlotColor(3, RGB(0, 180, 90))
+    else
+      SetPlotColor(3, RGB(220, 70, 70));
+  end
+  else
+  begin
+    NoPlot(2);
+    NoPlot(3);
+  end;
+
+  SetPlotColor(1, RGB(0, 160, 255));
+  SetPlotColor(2, RGB(255, 165, 0));
+
+  SetPlotWidth(1, 2);
+  SetPlotWidth(2, 2);
+  SetPlotWidth(3, 2);
+
+  // Plot 3 em formato de histograma; plots 1 e 2 permanecem linhas.
+  SetPlotType(1, 0);
+  SetPlotType(2, 0);
+  SetPlotType(3, 1);
+
+  HorizontalLine(0, RGB(130, 130, 130));
+
+end;
