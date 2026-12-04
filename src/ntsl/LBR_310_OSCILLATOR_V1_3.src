@@ -10,6 +10,11 @@
   Oscilador = SMA(3, Close) - SMA(10, Close)
   Sinal = SMA(16) do oscilador
 
+  REGRA OBRIGATORIA DE SESSAO:
+  A contagem reinicia no primeiro candle com horario de abertura >= 09:00
+  da data atual. Nenhum candle, fechamento ou valor calculado do pregao
+  anterior pode integrar SMA3, SMA10, SMA16 ou o histograma.
+
   NOVO:
   Histograma = Oscilador - Sinal
   Plot 3 configurado como histograma.
@@ -41,7 +46,8 @@ begin
   IndiceBusca := 0;
   InicioEncontrado := False;
 
-  // Localiza retrospectivamente o primeiro candle da sessao atual.
+  // Localiza retrospectivamente a abertura da data atual.
+  // A condicao de data impede atravessar a fronteira entre pregoes.
   while (IndiceBusca < 5000) and (InicioEncontrado = False) do
   begin
     ContagemSessao := ContagemSessao + 1;
