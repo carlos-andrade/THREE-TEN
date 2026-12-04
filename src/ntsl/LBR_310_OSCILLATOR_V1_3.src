@@ -18,6 +18,7 @@
   NOVO:
   Histograma = Oscilador - Sinal
   Plot 3 configurado como histograma.
+  Plot 4 = linha zero, exibida somente a partir da abertura da sessao.
   Verde: histograma positivo.
   Vermelho: histograma negativo.
 
@@ -35,6 +36,7 @@ var
   Soma3            : Float;
   Soma10           : Float;
   SomaSinal        : Float;
+  ZeroSessao       : Float;
   ContagemSessao   : Integer;
   IndiceBusca      : Integer;
   IndiceSoma       : Integer;
@@ -69,6 +71,14 @@ begin
   Soma3 := 0;
   Soma10 := 0;
   SomaSinal := 0;
+  ZeroSessao := 0;
+
+  // Linha zero: referencia visual limitada a sessao atual.
+  // Nao desenhar qualquer elemento do indicador antes da abertura.
+  if ContagemSessao >= 1 then
+    Plot4(ZeroSessao)
+  else
+    NoPlot(4);
 
   // Linha principal: SMA3 - SMA10, restrita a sessao atual.
   if ContagemSessao >= 10 then
@@ -115,12 +125,13 @@ begin
   SetPlotWidth(1, 2);
   SetPlotWidth(2, 2);
   SetPlotWidth(3, 2);
+  SetPlotColor(4, RGB(130, 130, 130));
+  SetPlotWidth(4, 1);
 
   // Plot 3 em formato de histograma; plots 1 e 2 permanecem linhas.
   SetPlotType(1, 0);
   SetPlotType(2, 0);
   SetPlotType(3, 1);
-
-  HorizontalLine(0, RGB(130, 130, 130));
+  SetPlotType(4, 0);
 
 end;
